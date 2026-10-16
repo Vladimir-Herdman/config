@@ -42,9 +42,6 @@ keymap("n", "<C-CR>", "o<Esc>k", { desc = "newline below without entering insert
 keymap("n", "<Leader>;", "mrA;<Esc>`r", { desc = "enter ; at end of line, start new one" })
 keymap("n", "<Leader>,", "mrA,<Esc>`r", { desc = "enter , at end of line, start new one" })
 
-keymap("v", "J", ":m '>+1<CR>gv=gv", { desc = "When in visual mode, move highlighted up" })
-keymap("v", "K", ":m '<-2<CR>gv=gv", { desc = "When in visual mode, move highlighted down" })
-
 -- Function stuff and lsp interaction
 keymap("n", "<leader>fd", vim.lsp.buf.definition, { desc = "Go to function definition" })
 keymap("n", "<leader>fh", vim.lsp.buf.hover, { desc = "Displays hover information" })
@@ -103,3 +100,4 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 keymap("n", "<leader>m", "<cmd>make<cr>")
+keymap("n", "yb", function() vim.fn.setreg("+", vim.fn.expand("%:p")) end, {desc="copy buffer filepath."})

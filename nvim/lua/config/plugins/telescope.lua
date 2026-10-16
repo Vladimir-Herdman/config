@@ -1,3 +1,11 @@
+local function getbufcwd()
+    local result = vim.fn.expand("%:h")
+    if result == "" then
+        result = vim.fn.getcwd()
+    end
+    return result
+end
+
 return {
     {
         "nvim-telescope/telescope.nvim",
@@ -50,11 +58,11 @@ return {
 
             local t_builtin = require("telescope.builtin")
             vim.keymap.set("n", "<Leader>tf", function() t_builtin.find_files({cwd = vim.fn.expand("%:h")}) end)
-            vim.keymap.set("n", "<Leader>tc", function() t_builtin.find_files({cwd = "/Users/vova/.config/nvim"}) end)
+            vim.keymap.set("n", "<Leader>tc", function() t_builtin.find_files({cwd = vim.fn.stdpath("config")}) end)
             vim.keymap.set("n", "<Leader>tt", t_builtin.lsp_document_symbols, { desc = "Open current file declarations telescope" })
             vim.keymap.set("n", "<Leader>th", t_builtin.help_tags, { desc = "Search help pages"})
             vim.keymap.set("n", "<Leader>tr", t_builtin.oldfiles, { desc = "Search oldfiles"})
-            vim.keymap.set("n", "<Leader>tg", function() t_builtin.live_grep({cwd = vim.fn.expand("%:h")}) end, { desc = "Live grep files"})
+            vim.keymap.set("n", "<Leader>tg", function() t_builtin.live_grep({cwd = getbufcwd()}) end, { desc = "Live grep files"})
         end,
     }
 }

@@ -3,6 +3,7 @@
 --TODO: Look into vim.pack in place of lazy.lua, and how it's different or not, anything noticeable.
 --CHECKOUT: https://github.com/barrettruth/preview.nvim
 --CHECKOUT: JLS v0.4.0 is out: Java 25, faster signatures/references/hover, lower memory
+--CHECKOUT: https://github.com/S-Sigdel/vimhjkl
 require("config.lazy")
 require("config.vova.set")
 require("config.vova.keymap")
