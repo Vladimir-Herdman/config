@@ -16,6 +16,7 @@ keymap("n", "<Leader>c", "<Cmd>cope<CR>", { desc = "Open quickfix list" })
 keymap("n", "s", "<cmd>&&<CR>", { desc = "Repeat last substitution with flags" })
 keymap("n", "<Leader>sg", ":%s/\\<<C-r><C-w>\\>//gcI<Left><Left><Left><Left>", { desc = "Globally replace under cursor" })
 keymap("n", "ciw", "\"_ciw", { desc = "ciw doesn't interact with unnamed register" })
+keymap("n", "<leader>v", ":s/\\v", { desc="super magic substitution hotkey" })
 
 -- jump on screen buffers
 keymap("n", "<C-h>", "<C-w>h", { desc = "jump to left onscreen window/buffer" })
@@ -69,6 +70,7 @@ keymap("v", "L", "$", { desc = "Move to line end" })
 keymap("n", "<leader>l", "<Cmd>tabnext<CR>", { desc = "go next tab" })
 
 keymap("n", "ya", "mrggVGy`r", { desc = "Yank whole buffer" })
+keymap("n", "yb", function() vim.fn.setreg("+", vim.fn.expand("%:h")) end, {desc="copy buffer filepath."})
 keymap("i", "jj", "<Esc>", { desc = "Leave insert mode with jj" })
 keymap("x", "<leader>c", "gc", {remap=true})
 keymap("n", "<leader>o", function()
@@ -100,4 +102,3 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 keymap("n", "<leader>m", "<cmd>make<cr>")
-keymap("n", "yb", function() vim.fn.setreg("+", vim.fn.expand("%:p")) end, {desc="copy buffer filepath."})

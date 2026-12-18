@@ -12,6 +12,10 @@ return {
                 delete_to_trash = true,
                 keymaps = {
                     ["q"] = "actions.close",
+                    ["<leader>m"] = function()
+                                        local fname = os.date("%d-%m-%Y-")..os.time()..".md"
+                                        vim.cmd("norm! o"..fname.."")
+                                    end,
                 },
             })
 

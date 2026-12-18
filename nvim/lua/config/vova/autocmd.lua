@@ -25,11 +25,12 @@ autocmd("FileType", {
     callback = function() vim.treesitter.start() end,
 })
 
---Reinitialize buffer markdown syntax highlighting with treesitter, and markdown autocmds
+--Reinitialize buffer markdown syntax highlighting with treesitter, and markdown autocmds.
 autocmd("FileType", {
     pattern = "markdown",
     callback = function()
         vim.keymap.set("i", "---", "—", {desc="Insert emdash in insert mode.", buffer=true})
+        vim.keymap.set("n", "<leader>w", "<Cmd>w<CR><Cmd>e<CR>", {buffer=true})
 
         vim.defer_fn(function()
             vim.treesitter.stop()
@@ -45,9 +46,12 @@ autocmd("FileType", {
             end
 
             local cfile = vim.fn.expand("<cfile>")
-            if cfile:find("%.pdf") ~= nil then
-                local path = vim.fn.expand("%:h")
-                vim.fn.jobstart({"open", path.."/"..cfile}, {detach=true})
+            if     cfile:find("%.jpg") ~= nil
+                or cfile:find("%.mp4") ~= nil
+                or cfile:find("%.pdf") ~= nil
+                or cfile:find("%.png") ~= nil then
+                --local path = vim.fn.expand("%:h")
+                vim.fn.jobstart({"open", vim.fn.expand(cfile)}, {detach=true})
                 return
             elseif spot ~= nil then
                 vim.fn.cursor({vim.fn.line("."), spot})
@@ -75,32 +79,38 @@ autocmd("FileType", {
             local pathspot = line:find("%[.*%]%(")
             local nonob_path = line:find("%.%/.*%.md")
             local localfilepath = line:find("%[.*%]%(<file:%/%/%/")
-            local infile_link = line:find("%[%[#.*%]%]")
+            local infile_link = line:find("%[.*%]%(#")
+            local localfilespaces = line:find("%[.*%]%(<[~.]%/")
             if linkspot ~= nil then
                 vim.cmd("norm gx")
+            elseif infile_link ~= nil then --expect [name](##link) style without spaces (for markdown rendering purposes).
+                local heading = line:sub(line:find("#", infile_link) or 0, line:find("%)"))
+                heading = heading:sub(1, -2)
+                heading = heading:sub(1, heading:find("[^#]")-1) .. " " .. heading:sub(heading:find("[^#]") or 1)
+                vim.cmd("/^"..heading)
             elseif localfilepath ~= nil then
                 vim.cmd("norm! mr")
                 vim.fn.cursor({vim.fn.line("."), localfilepath})
                 vim.cmd("norm! f<fUhvt>\"ly`r")
                 --print("in l:"..vim.fn.getreg("l"))
                 vim.fn.jobstart({"open", vim.fn.getreg("l")}, {detach=true})
-                vim.cmd(":norm `r")
+            elseif localfilespaces ~= nil then
+                vim.fn.cursor({vim.fn.line("."), localfilespaces})
+                vim.cmd("norm! mr")
+                vim.cmd("norm! f<lvt>\"ly`r")
+                vim.fn.jobstart({"open", vim.fn.getreg("l")}, {detach=true})
             elseif pathspot ~= nil then
                 vim.cmd("norm gf")
             elseif not vim.fn.expand("%"):find("obsidian") and nonob_path then
                 vim.fn.cursor({vim.fn.line("."), nonob_path+2})
                 vim.cmd("norm! gF")
-            elseif infile_link ~= nil then
-                local heading_name = string.sub(line, infile_link+3, line:find(".[|%]]"))
-                if heading_name:sub(-1) == "\\" then heading_name = heading_name:sub(1, -2) end
-                vim.cmd("/^#.*"..heading_name)
             else vim.cmd("norm! <c-]>") end
         end, {desc="markdown shortcut for open file/link in []() format", buffer=true})
     end
 })
 
 autocmd("FileType", {
-    pattern = {"html", "grads", "javascript", "css", "typescriptreact", "R", "markdown", "asm"},
+    pattern = {"html", "grads", "javascript", "css", "typescript", "typescriptreact", "R", "markdown", "asm"},
     callback = function()
         vim.opt_local.tabstop = 2
         vim.opt_local.softtabstop = 2

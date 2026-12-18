@@ -19,7 +19,7 @@ return {
             }
 
             dashboard.section.buttons.val = {
-                dashboard.button( "e", "> :enew" , ":ene <BAR> startinsert <CR>"),
+                dashboard.button( "e", "> :enew" , ":enew<CR>"),
                 dashboard.button( "g", "> Grep for Word", "<Leader>tg"),
                 dashboard.button( "r", "> Recent files"   , ":Telescope oldfiles<CR>"),
                 dashboard.button( "u", "> Update Plugins" , "<cmd>Lazy sync<CR>"),
